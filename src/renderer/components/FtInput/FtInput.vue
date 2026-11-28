@@ -257,9 +257,9 @@ updateVisibleDataList()
 /**
  * @param {KeyboardEvent | MouseEvent} [event]
  */
-function handleClick(event) {
+function handleClick(event, url) {
   const selectedValue = searchStateKeyboardSelectedOptionValue.value
-  const query = (selectedValue != null && selectedValue !== '') ? selectedValue : inputData.value
+  const query = (selectedValue != null && selectedValue !== '') ? selectedValue : (url || inputData.value)
   inputData.value = query
 
   // No action if no input text
@@ -293,6 +293,8 @@ function handleInput(data) {
 
   handleActionIconChange()
   emit('input', text)
+
+  handleClick(null, data.data)
 }
 
 function handleClearTextClick() {
